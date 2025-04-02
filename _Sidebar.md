@@ -1,3 +1,5 @@
-* [[home]]
+* [[Home]]
 * [[テンプレート]]
   * [[エラー]]
+* [[Python]]
+* [[Google Cloud]]
