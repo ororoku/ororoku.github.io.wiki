@@ -1,0 +1,55 @@
+# 仮想環境の構築（macOS）
+- Homebrewを使ってPythonをインストール
+  - `brew install python` python3がインストールされる
+  - `brew install python@3.7` pythonの特定のバージョンを指定して使いたい場合
+- PATHを通す
+  - `echo 'export PATH="/usr/local/opt/python@3.7/bin:$PATH"' >> ~/.bash_profile` pythonの特定のバージョンを指定して使いたい場合
+  - `source ~/.bash_profile` bash_profileを読み込む
+- 仮想環境を作成
+  - `python -m venv myenv` myenvという名前のディレクトリが作られる
+  - `python3.7 -m venv py37env` pythonの特定のバージョンを指定して使いたい場合
+- 仮想環境の有効化
+  - `source myenv/bin/activate` 
+- requirements.txtからパッケージのインストール
+  - `pip install -r requirements.txt`
+- 仮想環境の無効化
+  - `deactivate`
+- 仮想環境の削除
+  - `rm -rf myenv`
+
+# 仮想環境の構築（Windows）
+- Pythonをインストール
+  - https://www.python.org/downloads/windows/ からインストーラをダウンロードしてインストール
+- PATHを通す
+  - インストール時に「Add Python to PATH」にチェックを入れる
+- 仮想環境を作成
+  - `python -m venv myenv` myenvという名前のディレクトリが作られる
+  - `python -m venv py37env` pythonの特定のバージョンを指定して使いたい場合
+- 仮想環境の有効化
+  - `myenv\Scripts\activate`
+- requirements.txtからパッケージのインストール
+  - `pip install -r requirements.txt`
+- 仮想環境の無効化
+  - `deactivate`
+- 仮想環境の削除
+  - `rmdir /S /Q myenv`
+
+  # 仮想環境の構築（Linux）
+- Pythonをインストール
+  - デフォルトのPythonを使用する場合:
+    - `sudo apt-get install python3-venv` python3-venvをインストール
+  - 特定のバージョンを使用する場合:
+    - `sudo add-apt-repository ppa:deadsnakes/ppa`
+    - `sudo apt update`
+    - `sudo apt install python3.7`
+- 仮想環境を作成
+  - `python3 -m venv myenv` myenvという名前のディレクトリが作られる
+  - `python3.7 -m venv py37env` pythonの特定のバージョンを指定して使いたい場合
+- 仮想環境の有効化
+  - `source myenv/bin/activate`
+- requirements.txtからパッケージのインストール
+  - `pip install -r requirements.txt`
+- 仮想環境の無効化
+  - `deactivate`
+- 仮想環境の削除
+  - `rm -rf myenv`

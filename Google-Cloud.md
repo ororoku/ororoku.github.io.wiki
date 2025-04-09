@@ -1,13 +1,13 @@
 # GCSのbucketからBQのテーブルへのload時にBad Requestエラー
 2025/04/03
 
-## エラー概要
+**エラー概要**
 - 発生状況　
   - タイトルの通り。gcloud storage lsなどは通る
 - エラーメッセージ 
   - `google.auth.exceptions.RefreshError`
 
-## 解決方法 
+**解決方法** 
 - gcloudコマンドが通る場合でも、GCSからBQへのloadをする場合はブラウザを介したログインが必要になる
   - `gcloud auth application-default login`
 - 参考情報
