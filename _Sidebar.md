@@ -8,4 +8,5 @@
   * [[hydra]]
   * [[pandera]]
   * [[pytest]]
+* [[Windows]]
 * [[Google Cloud]]
