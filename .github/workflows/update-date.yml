@@ -1,8 +1,35 @@
-# .github/workflows/update-date.yml の抜粋
-- name: overwrite last_modified_date
-  run: |
-    today=`date "+%Y-%m-%d"`
-    files=($(git diff --name-only --diff-filter=AM HEAD^ HEAD -- '**.md'))
-    for file in ${files[@]}; do
-      sed -i "s/last_modified_date:.*/last_modified_date: ${today}/" $file
-    done
+name: update modified
+on:
+  push:
+    paths:
+      - '**.md'
+jobs:
+  check:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - name: checkout
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 2
+
+      - name: overwrite last_modified_date on Linux/macOS
+        if: runner.os != 'Windows'
+        run: |
+          today=$(date "+%Y-%m-%d")
+          files=$(git diff --name-only --diff-filter=AM HEAD^ HEAD -- '*.md')
+          for file in $files; do
+            sed -i '' -e "s/last_modified_date:.*/last_modified_date: $today/" "$file"
+          done
+
+      - name: overwrite last_modified_date on Windows
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          $today = Get-Date -Format "yyyy-MM-dd"
+          $files = git diff --name-only --diff-filter=AM HEAD^ HEAD -- '*.md'
+          foreach ($file in $files) {
+            (Get-Content $file) -replace 'last_modified_date:.*', "last_modified_date: $today" | Set-Content $file
+          }

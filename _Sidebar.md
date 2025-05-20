@@ -11,5 +11,5 @@
 * [[Windows]]
   * [[PowerShell]]
   * [[OneDrive]]
-" [[GitHub]]
+* [[GitHub]]
 * [[Google-Cloud]]
