@@ -9,4 +9,7 @@
   * [[pandera]]
   * [[pytest]]
 * [[Windows]]
-* [[Google Cloud]]
+  * [[PowerShell]]
+  * [[OneDrive]]
+" [[GitHub]]
+* [[Google-Cloud]]

@@ -1,44 +1,121 @@
-# PowerShellでコマンドのパスを確認したいときはwhereに.exeをつける
-2025/05/06
+# TensorFlowのインストール時、Windowsのファイルパス長さ制限に引っかかる
+2024/08/07
+Windowsでは、デフォルトでファイルパスの長さが260文字に制限されている。TensorFlowのような大規模なライブラリをインストールする際に、この制限に引っかかることがある。この問題を解決するためには、以下の手順でWindowsの「長いパスのサポート」を有効にする必要がある。
 
-Linuxでは`which`コマンドを使うが、Windowsでは`where`コマンドを使う。
+* グループポリシーエディターを開く:
+    * Win + Rキーを押して「ファイル名を指定して実行」ダイアログを開く。
+    * gpedit.mscと入力してEnterキーを押す。
+* 設定を変更する:
+    * 「ローカルグループポリシーエディター」を開き、左側のペインで次のパスに移動する: コンピューターの構成 -> 管理用テンプレート -> システム -> ファイルシステム
+    * 右側のペインで「Win32 長いパスを有効にする」をダブルクリックする。
+    * 「有効」を選択し、「適用」ボタンをクリックしてから「OK」ボタンをクリックする。
 
-Linuxの場合
+# 「ダウンロード」フォルダをクイックアクセスにピン留めしてアクセスすると固まる （未解決）
+2024/03/23
+
+Macで作成されたと思われる数十個のzipファイルをダウンロードフォルダからOneDriveのDocumentsに移動させた後で発生。
+shell:Downloadsでアクセスすることは可能。上位フォルダからダブルクリックで入ることも可能。
+クイックアクセスからダブルクリックで入ろうとした時のみ固まる。ピン留めを外して再度ピン留めしてみても同じ。
+
+
+# Windows10でDocumentsフォルダが見えなくなる
+
+Explorerの左側には表示されているが、PCフォルダを開いても見えない。PowerShellでlsしても見えない。
+パスを打ち込んでcdすれば入れる。
+
+解決。フォルダ自体が隠しファイルになっていた。
+右クリック -> プロパティから「隠しファイル」のチェックを外す
+
+# Windows PCの既定のボリュームを上げる
+
+2023/02/27
+Windows10のノートパソコンで、スピーカーの音量を最大にしても音が小さい場合
+スピーカーのプロパティ→「拡張」から「ラウドネス等化」にチェックを入れて、最後に「OK」をクリック。
+
+
+# Windows 10で英語キーボードを使う
+2022/10/24
+
+以下の手順で使用可能
+*「時刻と言語」より「日本語（Windowsの表示言語）」->「オプション」ボタンをクリック
+*「ハードウェア キーボード レイアウト」の項目で「レイアウトを変更する」をクリック
+*「ハードウェア キーボード レイアウトの変更」ウィンドウが表示されますので「英語キーボード（101/102 キー）」を選択して「OK」をクリック
+* PCを再起動
+
+2023/02/21 追記
+以下の手順で「Ctrl」＋「Space」でIME-オン/オフするように設定
+* 設定アプリケーションを起動して「IME」で検索を行い、「日本語IMEの設定」を選択
+* 「キーとタッチのカスタマイズ」を選択
+* 「各キーに好みの機能を割り当てる」を「オフ」から「オン」に変更
+* 「Ctrl＋Space」を「IME-オン/オフ」に設定
+
+
+# クリップボードの履歴をONにして連続コピペ
+「クリップボードの設定」から「クリップボードの履歴」をONにしておけば、コピーする（Ctrl + C） + ペーストする（Windowsキー + V）で連続ペーストできる。
+Ctrl　＋　Vは既存通り、直前コピーした内容をペースト。
+
+
+# FTPサーバーに接続する
+2022/10/02
+
+Windows10でFTPサーバーに接続するには、File Explorerで「PC」を開き、右クリックして「ネットワークの場所を追加する」からFTPサーバー情報を追加する。
+ただし、プロトコルの中でFTPは通信経路が暗号化されていないため、転送したデータ（パスワードなど）を盗まれる危険がある。サーバー側が対応していれば、SFTP、SCPといったプロトコルを利用した方が安全。
+
+# Microsoft IMEで日付を素早く入力する
+2022/09/28
+
+Windows10の標準日本語入力システムであるMicrosoft IMEでは、予測入力機能を利用することが出来る。予測入力機能は、デフォルトでオンになっている。
+たとえば、メモ帳などで「きょう」と入力すると、予測変換候補のリストに「2022年9月27日」と表示され、さらに「Tab」キーを押せば、和暦や曜日付きの日付など、いくつかのパターンで候補が表示される。ここで、予測変換の候補は、キー入力すると自動的に表示されるか「Tab」キーを押して表示させ、通常の変換時のようにキー入力後に「変換」キー（通常は「スペース」キー）を押すと表示されないので注意する必要がある。
+
+# Magic製品をWindowsで使う
+2022/09/18
+
+## Magic Trackpad
+
+動作確認環境 
+* Apple Magic Trackpad 2 
+* Windows 11 
+
+Bluetooth接続するだけで、基本的な動作は出来そう
+
+
+## Magicマウス
+2022/09/18
+
+公式では対応していないので、OSSを用いるやり方。
+
+動作確認環境 :
+* Apple Magic Mouse 2
+* Windows 10
+
+ステップ : 
+1. Githubから[Brigadier](https://github.com/timsutton/brigadier)をダウンロード
+2. コマンドプロンプトを起動し、`brigadier.exe -m MacBookPro16,3`を実行。7-Zipを入れる必要があると言われたのでそれもインストール。
+3. フォルダ`BootCamp-061-51481`が作られるので入り、`$WinPEDriver$\AppleWirelessMouse\AppleWirelessMouse.inf`を右クリックしてインストール。
+
+参考
+* [Magicマウスは、Windows PCも使える](https://qiita.com/liu-wei/items/0355d6fbabd152c76ac2)
+* [Windows 10 で Apple Magic Mouse 2 をフルに使う](https://heptech.fc2.page/2020/03/10/fully-utilize-apple-magic-mouse2-on-winndows10/)
+
+## Magic Keyboard
+2022/10/01 
+
+検証環境
 ```
-$ which python3
-/usr/bin/python3
+Apple Magoc Keyboard (Model A1644)
+Windows10 Pro
 ```
 
-Windows（コマンドプロンプト）の場合
-```
-C:\Users\username> where python
-C:\Users\username\AppData\Local\Programs\Python\Python39\python.exe
-C:\Users\username\AppData\Local\Microsoft\WindowsApps\python.exe
-```
+Bluetooth接続でペアリング可能。
+Windowsキーに相当するMacのキーは以下の通り。
 
-しかし、PowerShellでは`where`コマンドは`where.exe`を使う必要がある。
-```
-PS C:\Users\username> where.exe python
-C:\Users\username\AppData\Local\Programs\Python\Python39\python.exe
-C:\Users\username\AppData\Local\Microsoft\WindowsApps\python.exe
-```
+| Windowsキー | Macキー |
+| :--- | :--- |
+| Windowsロゴ | command |
+| Alt | option |
+| Alt GR | option + control |
+| Alt + 半角 | caps |
+| アプリケーション | 該当なし |
 
-何故かというと、PowerShellの`where`コマンドは`Where-Object`のエイリアスであるため。
+ _ と ¥ は出せない。キーマップの変更が必要になるが、試していない。
 
-PowerShellはコマンドプロンプトとは異なり、オブジェクトを受け渡すことができる。`Where-Object`は以下のようにパイプラインから受け取ったオブジェクトのフィルタリングに使用される。
-
-基本的な構文は以下のようになる。
-```powershell
-コマンドレット | Where-Object { <条件式> }
-```
-
-エイリアスを使うと、以下のように書くこともできる。
-```powershell
-コマンドレット | where { <条件式> }
-コマンドレット | ? { <条件式> }
-```
-
-例えば、以下のようにして、`Get-Process`コマンドレットで取得したプロセスの中から、`Name`プロパティが`python`であるものだけをフィルタリングすることができる。
-```powershell
-Get-Process | Where-Object { $_.Name -eq 'python' }
-```

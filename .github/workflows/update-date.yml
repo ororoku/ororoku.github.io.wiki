@@ -1,0 +1,8 @@
+# .github/workflows/update-date.yml の抜粋
+- name: overwrite last_modified_date
+  run: |
+    today=`date "+%Y-%m-%d"`
+    files=($(git diff --name-only --diff-filter=AM HEAD^ HEAD -- '**.md'))
+    for file in ${files[@]}; do
+      sed -i "s/last_modified_date:.*/last_modified_date: ${today}/" $file
+    done
