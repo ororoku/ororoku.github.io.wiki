@@ -11,5 +11,6 @@
 * [[Windows]]
   * [[PowerShell]]
   * [[OneDrive]]
+  * [[MSOffice]]
 * [[GitHub]]
 * [[Google-Cloud]]
