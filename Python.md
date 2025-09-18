@@ -234,6 +234,11 @@ for i in "TEST", "test":
 ## Errors
 エラー備忘録
 
+### psutil モジュールが他の組み込みモジュールと干渉
+2025/09/19
+poetry環境でnotebookを実行しようとしたら発生。
+psutilのバージョンをダウングレードしたら動いた
+
 ### matplotlibとnetworkxで日本語を表示できず文字化け
 2025/01/03
 Macで実行時に遭遇。
