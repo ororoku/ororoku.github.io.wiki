@@ -237,7 +237,9 @@ for i in "TEST", "test":
 ### psutil モジュールが他の組み込みモジュールと干渉
 2025/09/19
 poetry環境でnotebookを実行しようとしたら発生。
-psutilのバージョンをダウングレードしたら動いた
+実行環境は
+`M2 Mac, python = 3.11, ipykernel = "^6.30.1"`
+psutilのバージョンを`psutil = "5.9.0"`にダウングレードしたら動いた。
 
 ### matplotlibとnetworkxで日本語を表示できず文字化け
 2025/01/03
